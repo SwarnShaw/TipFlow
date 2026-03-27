@@ -23,6 +23,7 @@ import { Header } from "@/components/header"
 import { StellarBanner } from "@/components/stellar-banner"
 import { ConfettiCanvas } from "@/components/confetti-canvas"
 import { useWallet } from "@/lib/wallet-context"
+import { sendTip, getExplorerUrl } from "@/lib/contract"
 import {
   CREATORS,
   TIP_AMOUNTS,
@@ -161,7 +162,7 @@ function QuickTipPanel({
   onSuccess,
 }: {
   creator: (typeof CREATORS)[0]
-  onSuccess: (amount: number, message: string) => void
+  onSuccess: (amount: number, message: string, txHash: string) => void
 }) {
   const wallet = useWallet()
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null)
@@ -170,6 +171,7 @@ function QuickTipPanel({
   const [showUSD, setShowUSD] = useState(false)
   const [message, setMessage] = useState("")
   const [isProcessing, setIsProcessing] = useState(false)
+  const [tipError, setTipError] = useState<string | null>(null)
   const [ripplePos, setRipplePos] = useState<{ x: number; y: number } | null>(null)
 
   const effectiveAmount = isCustom ? parseFloat(customAmount) || 0 : selectedAmount || 0
@@ -188,7 +190,7 @@ function QuickTipPanel({
   }
 
   const handleSendTip = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (effectiveAmount <= 0) return
+    if (effectiveAmount <= 0 || !wallet.publicKey) return
 
     const rect = e.currentTarget.getBoundingClientRect()
     setRipplePos({
@@ -197,18 +199,33 @@ function QuickTipPanel({
     })
 
     setIsProcessing(true)
+    setTipError(null)
 
-    // Simulate transaction
-    // In production, you would use stellar-sdk to build and sign a transaction
-    setTimeout(() => {
-      onSuccess(effectiveAmount, message)
+    try {
+      // Real Soroban contract invocation
+      const result = await sendTip(
+        wallet.publicKey,
+        creator.walletAddress,
+        effectiveAmount
+      )
+
+      if (result.success) {
+        onSuccess(effectiveAmount, message, result.txHash)
+        setSelectedAmount(null)
+        setCustomAmount("")
+        setMessage("")
+        setIsCustom(false)
+        // Refresh wallet balance after successful tip
+        wallet.refreshBalance()
+      } else {
+        setTipError(result.error || "Transaction failed")
+      }
+    } catch (err) {
+      setTipError(err instanceof Error ? err.message : "Failed to send tip")
+    } finally {
       setIsProcessing(false)
-      setSelectedAmount(null)
-      setCustomAmount("")
-      setMessage("")
-      setIsCustom(false)
       setRipplePos(null)
-    }, 1200)
+    }
   }
 
   const canSendTip = wallet.isConnected && effectiveAmount > 0 && !isProcessing && !hasInsufficientBalance
@@ -251,10 +268,10 @@ function QuickTipPanel({
           </div>
         )}
 
-        {wallet.error && (
+        {(wallet.error || tipError) && (
           <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
-            <p className="text-sm text-destructive">{wallet.error}</p>
+            <p className="text-sm text-destructive">{tipError || wallet.error}</p>
           </div>
         )}
 
@@ -435,13 +452,18 @@ function QuickTipPanel({
 function SuccessModal({
   amount,
   creator,
+  txHash,
   onClose,
 }: {
   amount: number
   creator: (typeof CREATORS)[0]
+  txHash: string
   onClose: () => void
 }) {
-  const txHash = "8f4e2b...c3a9d1"
+  const displayHash = txHash
+    ? `${txHash.slice(0, 8)}...${txHash.slice(-6)}`
+    : "pending..."
+  const explorerUrl = txHash ? getExplorerUrl(txHash) : "#"
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -462,7 +484,7 @@ function SuccessModal({
 
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-6">
           <Zap className="w-4 h-4 text-gold" />
-          <span>Tip sent in 0.8s on Stellar</span>
+          <span>Confirmed on Stellar blockchain</span>
         </div>
 
         {/* Transaction hash */}
@@ -470,11 +492,12 @@ function SuccessModal({
           <div className="flex items-center justify-between">
             <span className="text-xs text-muted-foreground">Transaction</span>
             <a
-              href="#"
+              href={explorerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-1 text-xs text-cyan hover:underline"
-              onClick={(e) => e.preventDefault()}
             >
-              {txHash}
+              {displayHash}
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
@@ -504,13 +527,15 @@ export default function CreatorPage({ params }: { params: Promise<{ handle: stri
 
   const [showSuccess, setShowSuccess] = useState(false)
   const [lastTipAmount, setLastTipAmount] = useState(0)
+  const [lastTxHash, setLastTxHash] = useState("")
   const [showConfetti, setShowConfetti] = useState(false)
   const [totalXLM, setTotalXLM] = useState(creator?.totalXLM || 0)
 
   const handleTipSuccess = useCallback(
-    (amount: number) => {
+    (amount: number, _message: string, txHash: string) => {
       setTotalXLM((prev) => prev + amount)
       setLastTipAmount(amount)
+      setLastTxHash(txHash)
       setShowConfetti(true)
       setShowSuccess(true)
 
@@ -550,6 +575,7 @@ export default function CreatorPage({ params }: { params: Promise<{ handle: stri
         <SuccessModal
           amount={lastTipAmount}
           creator={creator}
+          txHash={lastTxHash}
           onClose={() => setShowSuccess(false)}
         />
       )}

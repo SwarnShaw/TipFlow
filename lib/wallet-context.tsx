@@ -17,6 +17,7 @@ interface WalletContextType {
   connect: () => Promise<void>
   disconnect: () => void
   refreshBalance: () => Promise<void>
+  signTransaction: (xdr: string, opts?: { networkPassphrase?: string }) => Promise<{ signedTxXdr?: string; error?: unknown }>
 }
 
 const WalletContext = createContext<WalletContextType | null>(null)
@@ -191,6 +192,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setError(null)
   }, [])
 
+  const walletSignTransaction = useCallback(async (xdr: string, opts?: { networkPassphrase?: string }) => {
+    const { signTransaction } = await import("@stellar/freighter-api")
+    return signTransaction(xdr, opts ? { networkPassphrase: opts.networkPassphrase } : undefined)
+  }, [])
+
   return (
     <WalletContext.Provider
       value={{
@@ -204,6 +210,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         connect,
         disconnect,
         refreshBalance,
+        signTransaction: walletSignTransaction,
       }}
     >
       {children}

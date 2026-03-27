@@ -12,7 +12,7 @@ export const CREATORS = [
     totalXLM: 18400,
     bio: "Tech reviewer, YouTuber, and professional frisbee player.",
     verified: true,
-    walletAddress: "GCKFBEIYV2U22IO2BJ4KVJOIP7XPWQGQFKKWXR6OBAR3FXZJIJMUY2A",
+    walletAddress: "GB4CQVEDV5W4TATIBT7JUKKPN4EFSABK5NSVCQ2CQV7KMYFCABNF6WKR",
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ export const CREATORS = [
     totalXLM: 12300,
     bio: "Science videos exploring counterintuitive ideas.",
     verified: true,
-    walletAddress: "GBDEVU63Y6NTHJQQZIKVTC23NWLQVP3WJ2RI2OTSJTNYOIGICST6DUXR",
+    walletAddress: "GB4CQVEDV5W4TATIBT7JUKKPN4EFSABK5NSVCQ2CQV7KMYFCABNF6WKR",
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ export const CREATORS = [
     totalXLM: 24500,
     bio: "Tech tips, unboxings, and honest reviews.",
     verified: true,
-    walletAddress: "GCEZWKCA5VLDNRLN3RPRJMRZOX3Z6G5CHCGSNFHEYVXM3XOJMDS674JZ",
+    walletAddress: "GB4CQVEDV5W4TATIBT7JUKKPN4EFSABK5NSVCQ2CQV7KMYFCABNF6WKR",
   },
   {
     id: 4,
@@ -51,7 +51,7 @@ export const CREATORS = [
     totalXLM: 8200,
     bio: "Filmmaker and minimalist exploring what it means to live well.",
     verified: true,
-    walletAddress: "GAHK7EEG2WWHVKDNT4CEQFZGKF2LGDSW2IVM4S5DP42RBW3K6BTODB4A",
+    walletAddress: "GB4CQVEDV5W4TATIBT7JUKKPN4EFSABK5NSVCQ2CQV7KMYFCABNF6WKR",
   },
   {
     id: 5,
@@ -64,7 +64,7 @@ export const CREATORS = [
     totalXLM: 15800,
     bio: "NYC storyteller. Creating chaos.",
     verified: true,
-    walletAddress: "GDI5VPFXYLWGJQNVHWNHQWKNQZWBFUPBHGYQYRSBLQRLXQKQSSWVDSFNR",
+    walletAddress: "GB4CQVEDV5W4TATIBT7JUKKPN4EFSABK5NSVCQ2CQV7KMYFCABNF6WKR",
   },
 ]
 
