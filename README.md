@@ -1,11 +1,20 @@
-# 🚀 Stellar Micro-Tipping Protocol
+#  Stellar Micro-Tipping Protocol
 
 A decentralized micro-tipping smart contract built on Stellar using Soroban.
 This project enables instant, low-cost tipping for creators with automatic fee distribution and non-custodial payments.
 
+<img width="1270" height="671" alt="image" src="https://github.com/user-attachments/assets/8b331452-9a27-4fa8-b0e2-d40e9474973c" />
+
+<img width="1280" height="673" alt="image" src="https://github.com/user-attachments/assets/f61ae840-f29e-485d-9688-cca3cb341dc7" />
+
+<img width="1280" height="670" alt="image" src="https://github.com/user-attachments/assets/f89b3343-b29f-4197-87d9-c990d0a02e76" />
+
+
+
+
 ---
 
-## 🧠 Overview
+##  Overview
 
 This protocol allows users to send tips directly to creators in a secure and efficient way.
 Each transaction is processed on-chain and automatically split between the creator and the platform using configurable basis points.
@@ -19,18 +28,18 @@ Designed for the Web3 creator economy, this system is ideal for:
 
 ---
 
-## ⚙️ Features
+##  Features
 
-* 💸 One-click tipping
-* ⚡ Fast and low-cost transactions (Stellar)
-* 🔐 Non-custodial (wallet-to-wallet transfers)
-* 📊 Automatic fee splitting (basis points)
-* 🛠 Admin controls (update fee & platform address)
-* 🧱 Minimal and efficient smart contract design
+*  One-click tipping
+*  Fast and low-cost transactions (Stellar)
+*  Non-custodial (wallet-to-wallet transfers)
+*  Automatic fee splitting (basis points)
+*  Admin controls (update fee & platform address)
+*  Minimal and efficient smart contract design
 
 ---
 
-## 🏗 Architecture
+##  Architecture
 
 Frontend → Wallet → Smart Contract → Token → Stellar Network
 
@@ -46,7 +55,7 @@ Flow:
 
 ---
 
-## 📦 Tech Stack
+##  Tech Stack
 
 * Blockchain: Stellar
 * Smart Contracts: Soroban
@@ -55,7 +64,7 @@ Flow:
 
 ---
 
-## 🧾 Contract Functions
+##  Contract Functions
 
 ### `init()`
 
@@ -101,7 +110,7 @@ Executes tipping:
 
 ---
 
-## 🧮 Basis Points Explained
+##  Basis Points Explained
 
 Fees are calculated using basis points (bps):
 
@@ -117,7 +126,7 @@ Fee: 500 bps (5%)
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Clone Repo
 
@@ -175,13 +184,13 @@ soroban contract invoke --id <CONTRACT_ID> --source alice --network testnet get_
 
 ---
 
-## 🧪 Local Testing
+##  Local Testing
 
 cargo test
 
 ---
 
-## 🔐 Security Notes
+##  Security Notes
 
 * No private keys stored in contract
 * All transactions require user authentication
@@ -190,7 +199,7 @@ cargo test
 
 ---
 
-## ⚡ Future Improvements
+##  Future Improvements
 
 * Subscription-based tipping
 * Multi-recipient split payments
@@ -200,12 +209,12 @@ cargo test
 
 ---
 
-## 📄 License
+##  License
 
 MIT License
 
 ---
 
-## 💡 Inspiration
+##  Inspiration
 
 Built for the future of decentralized creator monetization.
