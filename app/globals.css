@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* TipFlow Dark Fintech Theme */
+:root {
+  --background: #0A0E1A;
+  --foreground: #E8EDF5;
+  --card: #0F1420;
+  --card-foreground: #E8EDF5;
+  --popover: #0F1420;
+  --popover-foreground: #E8EDF5;
+  --primary: #00D4FF;
+  --primary-foreground: #0A0E1A;
+  --secondary: #1A2035;
+  --secondary-foreground: #E8EDF5;
+  --muted: #1A2035;
+  --muted-foreground: #6B7A99;
+  --accent: #FFB800;
+  --accent-foreground: #0A0E1A;
+  --destructive: #FF4D4D;
+  --destructive-foreground: #FFFFFF;
+  --border: #1E2640;
+  --input: #1A2035;
+  --ring: #00D4FF;
+  --chart-1: #00D4FF;
+  --chart-2: #FFB800;
+  --chart-3: #00FF94;
+  --chart-4: #FF6B6B;
+  --chart-5: #A78BFA;
+  --radius: 0.75rem;
+  --sidebar: #0F1420;
+  --sidebar-foreground: #E8EDF5;
+  --sidebar-primary: #00D4FF;
+  --sidebar-primary-foreground: #0A0E1A;
+  --sidebar-accent: #1A2035;
+  --sidebar-accent-foreground: #E8EDF5;
+  --sidebar-border: #1E2640;
+  --sidebar-ring: #00D4FF;
+  
+  /* Custom TipFlow tokens */
+  --cyan: #00D4FF;
+  --gold: #FFB800;
+  --navy-deep: #0A0E1A;
+  --navy-card: #0F1420;
+  --navy-elevated: #1A2035;
+}
+
+@theme inline {
+  --font-sans: var(--font-syne), 'Syne', system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), 'DM Mono', monospace;
+  --color-cyan: var(--cyan);
+  --color-gold: var(--gold);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-card: var(--navy-card);
+  --color-navy-elevated: var(--navy-elevated);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
