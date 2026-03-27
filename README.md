@@ -3,9 +3,19 @@
 A decentralized micro-tipping smart contract built on Stellar using Soroban.
 This project enables instant, low-cost tipping for creators with automatic fee distribution and non-custodial payments.
 
+### • Hero Page
+
 <img width="1270" height="671" alt="image" src="https://github.com/user-attachments/assets/8b331452-9a27-4fa8-b0e2-d40e9474973c" />
 
+---
+
+### • Tip Menu
+
 <img width="1280" height="673" alt="image" src="https://github.com/user-attachments/assets/f61ae840-f29e-485d-9688-cca3cb341dc7" />
+
+---
+
+### • Tip Sent
 
 <img width="1280" height="670" alt="image" src="https://github.com/user-attachments/assets/f89b3343-b29f-4197-87d9-c990d0a02e76" />
 
